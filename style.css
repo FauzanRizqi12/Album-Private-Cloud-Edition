@@ -1,0 +1,1039 @@
+* { box-sizing: border-box; }
+
+body { 
+    margin: 0; 
+    min-height: 100vh; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    transition: background 2s; 
+    overflow: hidden; 
+    font-family: 'Segoe UI', sans-serif; 
+    background: #87CEEB; 
+    user-select: none; 
+}
+
+.siang { background: #87CEEB; }
+.malam { background: #1a1a2e; }
+
+#storm-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    opacity: 0;
+    transition: opacity 2s ease;
+    pointer-events: none;
+    z-index: 5;
+}
+.is-raining #storm-overlay { opacity: 1; }
+
+.bg-mountain {
+    position: fixed;
+    bottom: 0;
+    height: 61vh;
+    width: 72vw;
+    pointer-events: none;
+    transition: background 2s ease, filter 2s ease, height 0.5s, width 0.5s;
+}
+
+#bg-hill-left {
+    left: -15vw;
+    z-index: 6;
+    background: #5fa83b;
+    clip-path: url(#mountain-left-clip);
+}
+
+#bg-hill-right {
+    right: -15vw;
+    z-index: 5;
+    background: #529432;
+    clip-path: url(#mountain-right-clip);
+}
+
+.malam #bg-hill-left {
+    background: #122416;
+    filter: drop-shadow(0 0 15px rgba(0, 0, 0, 0.5));
+    z-index: 6;
+}
+
+.malam #bg-hill-right {
+    background: #0d1c10;
+    filter: drop-shadow(0 0 15px rgba(0, 0, 0, 0.5));
+    z-index: 5;
+}
+
+#fauna-container, #butterfly-container {
+    overflow: hidden;
+}
+
+#sky-elements { 
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%; 
+    pointer-events: none; 
+    z-index: 10; 
+}
+
+#sun, #moon, .base-cloud { pointer-events: auto; }
+
+#sun, #moon { 
+    width: 80px; 
+    height: 80px; 
+    border-radius: 50%; 
+    position: absolute; 
+    top: 40px; 
+    left: 60px; 
+    cursor: pointer; 
+    transition: 1.5s; 
+    z-index: 11; 
+}
+
+#sun { 
+    background: gold; 
+    box-shadow: 0 0 30px orange; 
+}
+
+#moon { 
+    background: transparent; 
+    box-shadow: 15px 15px 0 0 white; 
+    left: -150px; 
+    opacity: 0; 
+}
+
+.malam #sun { 
+    left: -150px; 
+    opacity: 0; 
+}
+
+.malam #moon { 
+    left: 60px; 
+    opacity: 1; 
+}
+
+.base-cloud { 
+    position: absolute; 
+    width: 140px; 
+    height: 45px; 
+    border-radius: 50px; 
+    top: 60px; 
+    right: 50px; 
+    transition: 1s; 
+    cursor: pointer; 
+    z-index: 100; 
+    background: white; 
+}
+
+.base-cloud::after, .base-cloud::before { 
+    content: ''; 
+    position: absolute; 
+    background: inherit; 
+    border-radius: 50%; 
+}
+
+.base-cloud::after { 
+    width: 60px; 
+    height: 60px; 
+    top: -30px; 
+    left: 15px; 
+}
+
+.base-cloud::before { 
+    width: 80px; 
+    height: 80px; 
+    top: -40px; 
+    right: 20px; 
+}
+
+.is-raining #cloud { 
+    background: #555 !important; 
+    filter: drop-shadow(0 0 10px #333); 
+}
+
+#stars-bg, #shooting-stars { 
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 100vw; 
+    height: 100vh; 
+    pointer-events: none; 
+    z-index: 1; 
+    opacity: 0; 
+    transition: 2s; 
+}
+
+.malam #stars-bg, .malam #shooting-stars { opacity: 1; }
+
+.star-decoration { 
+    position: absolute; 
+    background: white; 
+    border-radius: 50%; 
+    animation: twinkle 2s infinite alternate ease-in-out; 
+}
+
+@keyframes twinkle { 
+    0% { opacity: 0.3; } 
+    100% { opacity: 1; } 
+}
+
+.shooting-star { 
+    position: absolute; 
+    height: 2px; 
+    background: linear-gradient(90deg, white, transparent); 
+    border-radius: 999px; 
+    filter: drop-shadow(0 0 6px white); 
+    animation: shooting 4s ease-in-out infinite; 
+    opacity: 0; 
+}
+
+@keyframes shooting { 
+    0% { transform: translateX(0) translateY(0) rotate(35deg); opacity: 0; width: 0; } 
+    10% { opacity: 1; width: 80px; } 
+    30% { transform: translateX(400px) translateY(280px) rotate(35deg); opacity: 0; } 
+}
+
+.book-container { 
+    perspective: 1500px; 
+    z-index: 50;
+    position: relative; 
+    display: flex;
+    justify-content: center; 
+}
+
+.book { 
+    width: 320px; 
+    height: 450px; 
+    position: relative; 
+    transform-style: preserve-3d; 
+    z-index: 52; 
+    margin: 0 auto; 
+}
+
+.book-spine { 
+    position: absolute; 
+    left: 0;
+    top: 0; 
+    width: 25px; 
+    height: 100%; 
+    background: #4e3629; 
+    border-radius: 5px 0 0 5px; 
+    box-shadow: inset 5px 0 10px rgba(0,0,0,0.5); 
+    z-index: 51; 
+    transform: translateX(-50%); 
+}
+
+.paper { 
+    position: absolute; 
+    width: 100%; 
+    height: 100%; 
+    transform-origin: left; 
+    transition: transform 0.8s; 
+    transform-style: preserve-3d; 
+}
+
+.front, .back { 
+    position: absolute; 
+    width: 100%; 
+    height: 100%; 
+    backface-visibility: hidden; 
+    background: white; 
+    border: 1px solid #ddd; 
+    padding: 15px; 
+    border-radius: 0 10px 10px 0; 
+    overflow: hidden; 
+}
+
+.back { 
+    transform: rotateY(180deg); 
+}
+
+.flipped { 
+    transform: rotateY(-180deg) translateZ(1px); 
+}
+
+.front::before { 
+    content: ''; 
+    position: absolute; 
+    left: 0; 
+    top: 0; 
+    width: 25px; 
+    height: 100%; 
+    background: linear-gradient(to right, rgba(0,0,0,0.15), transparent); 
+    z-index: 5; 
+}
+
+.back-cover { 
+    position: absolute; 
+    width: 100%; 
+    height: 100%; 
+    background: #4e3629; 
+    border-radius: 0 10px 10px 0; 
+    z-index: -1; 
+    border: 1px solid #332118; 
+    box-shadow: inset 0 0 50px rgba(0,0,0,0.5); 
+}
+
+.grid-memories { 
+    display: grid; 
+    grid-template-columns: 1fr 1fr; 
+    grid-template-rows: repeat(3, 1fr); 
+    gap: 10px; 
+    height: 100%; 
+}
+
+.photo-item { 
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover; 
+    border-radius: 5px; 
+    cursor: pointer; 
+    transition: 0.3s; 
+    border: 1px solid #eee; 
+}
+
+.popup { 
+    position: fixed; 
+    right: -350px; 
+    top: 50%; 
+    transform: translateY(-50%); 
+    width: 300px; 
+    background: white; 
+    padding: 20px; 
+    border-radius: 15px 0 0 15px; 
+    box-shadow: -5px 0 30px rgba(0,0,0,0.2); 
+    z-index: 1000; 
+    transition: 0.5s ease; 
+}
+
+.popup.active { right: 0; }
+.popup img { 
+    width: 100%; 
+    height: 180px; 
+    object-fit: cover; 
+    border-radius: 10px; 
+}
+
+#popupNote { 
+    width: 100%; 
+    height: 100px; 
+    margin-top: 10px; 
+    padding: 10px; 
+    border: 1px solid #ddd; 
+    border-radius: 5px; 
+    resize: none; 
+    font-family: inherit; 
+}
+
+.fs-overlay { 
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 100vw; 
+    height: 100vh; 
+    background: rgba(0,0,0,0.9); 
+    z-index: 2000; 
+    display: none; 
+    align-items: center; 
+    justify-content: center; 
+}
+
+#fsImg { 
+    max-width: 90%; 
+    max-height: 90%; 
+    border-radius: 5px; 
+}
+
+.close-fs { 
+    position: absolute; 
+    top: 20px; 
+    right: 30px; 
+    font-size: 50px; 
+    color: white; 
+    background: none; 
+    border: none; 
+    cursor: pointer; 
+}
+
+#hill-container {
+    position: fixed;
+    bottom: -160px;
+    left: 0;
+    width: 100%;
+    height: 150px;
+    z-index: 45;
+    pointer-events: none;
+    transition: 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+#hill-container.active { bottom: -10px; }
+.hill { 
+    position: absolute; 
+    bottom: 0; 
+    width: 120%; 
+    height: 100%; 
+    background: #78c850; 
+    border-radius: 50% 50% 0 0; 
+    left: -10%; 
+}
+
+.flower { 
+    position: absolute; 
+    width: 8px; 
+    height: 8px; 
+    border-radius: 50%; 
+    transform: scale(0); 
+    transition: 0.5s; 
+    opacity: 0; 
+    z-index: 21; 
+}
+
+#hill-container.active .flower { 
+    transform: scale(1); 
+    opacity: 1; 
+    transition-delay: 0.8s; 
+}
+
+.malam .flower { 
+    box-shadow: 0 0 10px 3px white; 
+    background: white !important; 
+}
+
+#rain-container { 
+    position: fixed; 
+    top: 0; left: 0; 
+    width: 100vw; height: 100vh; 
+    pointer-events: none; 
+    z-index: 48;
+}
+
+#leaf-container { 
+    position: fixed; 
+    top: 0; left: 0; 
+    width: 100vw; height: 100vh; 
+    pointer-events: none; 
+    z-index: 30;
+}
+
+.drop { 
+    position: absolute; 
+    background: rgba(255,255,255,0.6); 
+    width: 2px; height: 15px; 
+    top: -20px; 
+    animation: fall linear infinite; 
+    z-index: 70; 
+}
+
+.drop::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 10px; height: 4px;
+    border-radius: 50%;
+    border-top: 1px solid rgba(255,255,255,0.5);
+    transform: translateX(-50%) scale(0);
+    opacity: 0;
+}
+
+@keyframes fall { 
+    0% { transform: translateY(0); opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(92vh); opacity: 0; } 
+}
+
+.splash::after {
+    animation: splash-ani 0.2s ease-out;
+}
+
+@keyframes splash-ani {
+    0% { transform: translateX(-50%) scale(0); opacity: 1; }
+    100% { transform: translateX(-50%) scale(1.5); opacity: 0; }
+}
+
+.leaf { 
+    position: absolute; 
+    width: 15px; 
+    height: 10px; 
+    top: -20px; 
+    border-radius: 2px 10px; 
+    animation: leafFall 6s linear forwards; 
+}
+
+@keyframes leafFall { 
+    0% { transform: translateY(0) rotate(0); opacity: 1; } 
+    100% { transform: translateY(110vh) translateX(250px) rotate(720deg); opacity: 0; } 
+}
+
+.fab-container { 
+    position: fixed; 
+    bottom: 30px; 
+    right: 30px; 
+    z-index: 1000; 
+    display: flex; 
+    flex-direction: column; 
+    align-items: flex-end; 
+}
+
+.fab-main { 
+    width: 55px; 
+    height: 55px; 
+    border-radius: 50%; 
+    background: #7b5e4f; 
+    color: white; 
+    border: none; 
+    font-size: 25px; 
+    cursor: pointer; 
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3); 
+}
+
+.fab-options { 
+    display: none; 
+    flex-direction: column; 
+    gap: 10px; 
+    margin-bottom: 10px; 
+}
+
+.fab-options button { 
+    padding: 8px 15px; 
+    border-radius: 20px; 
+    border: none; 
+    background: white; 
+    cursor: pointer; 
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2); 
+}
+
+.btn-spring { 
+    position: fixed; 
+    bottom: 30px; 
+    left: 30px; 
+    width: 55px; 
+    height: 55px; 
+    border-radius: 50%; 
+    border: none; 
+    background: white; 
+    font-size: 25px; 
+    cursor: pointer; 
+    z-index: 1000; 
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1); 
+}
+
+.lock-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, #2c3e50 0%, #000000 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999; 
+    opacity: 1;
+    transition: opacity 1s ease-out, visibility 1s ease-out;
+}
+
+.lock-overlay.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.lock-content {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 30px;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    backdrop-filter: blur(10px);
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.lock-content h1 {
+    font-family: 'Georgia', serif;
+    color: gold;
+    font-size: 2.5em;
+    margin-bottom: 5px;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+.lock-content p {
+    color: #ddd;
+    font-size: 0.9em;
+    margin-bottom: 20px;
+}
+
+.lock-input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.lock-input-group input {
+    width: 100%;
+    max-width: 250px;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #444;
+    background: rgba(0,0,0,0.5);
+    color: white;
+    text-align: center;
+}
+
+.lock-input-group input:focus {
+    outline: none;
+    border-color: gold;
+}
+
+.lock-input-group button {
+    width: 100%;
+    max-width: 250px;
+    padding: 12px;
+    background: gold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.lock-input-group button:hover {
+    background: #f1c40f;
+}
+
+.lock-hint {
+    margin-top: 15px;
+    font-size: 0.7em !important;
+    color: #888 !important;
+}
+
+.lock-show-pass {
+    margin-top: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #ccc;
+    font-size: 0.85em;
+}
+
+#fauna-container {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    pointer-events: none;
+    z-index: 150; 
+}
+
+.bird-3d {
+    position: absolute;
+    width: 25px; 
+    height: 15px;
+    transform-style: preserve-3d;
+    transition: opacity 1s;
+    pointer-events: none;
+    display: flex; 
+    align-items: center;
+    z-index: 41;
+}
+
+.bird-head {
+    position: relative;
+    width: 11px; height: 11px;
+    border-radius: 50%;
+    background: inherit;
+    transform: translateZ(10px); 
+    z-index: 100; 
+}
+
+.bird-beak {
+    position: absolute;
+    left: -7px; top: 3px;
+    width: 0; height: 0;
+    border-top: 3px solid transparent;
+    border-bottom: 3px solid transparent;
+    border-right: 8px solid #333;
+    transform: translateZ(1px);
+}
+
+.bird-eye {
+    position: absolute;
+    width: 2px; height: 2px;
+    background: #000;
+    border-radius: 50%;
+    top: 3px; left: 3px; 
+}
+
+.bird-body {
+    position: relative;
+    width: 18px; height: 10px;
+    border-radius: 50% 40% 40% 50%;
+    background: inherit;
+    margin-left: -5px;
+    transform: translateZ(2px); 
+    box-shadow: inset -3px -1px 5px rgba(0,0,0,0.1);
+}
+
+.bird-tail {
+    position: relative;
+    width: 14px; height: 6px;
+    background: inherit; 
+    border-radius: 0% 100% 100% 0%; 
+    margin-left: -6px;
+    transform-origin: left center;
+    transform: rotateY(10deg) translateZ(1px);
+    animation: tailWag 0.5s infinite alternate ease-in-out;
+}
+
+@keyframes tailWag {
+    0% { transform: rotateY(10deg) translateZ(1px) scale(1); }
+    100% { transform: rotateY(0deg) translateZ(1px) scale(0.95); }
+}
+
+.wing {
+    position: absolute;
+    width: 24px; 
+    height: 12px;
+    background: rgba(255, 255, 255, 0.7);
+    top: 2px;
+    transition: background 0.5s;
+    border-radius: 50% 50% 20% 20%;
+    z-index: 1;
+}
+
+.wing.left {
+    left: -18px;
+    transform-origin: right center;
+    transform: rotateX(-40deg) rotateY(-20deg); 
+    animation: flap-vertical-left 0.2s infinite alternate ease-in-out;
+}
+
+.wing.right {
+    right: -8px;
+    transform-origin: left center;
+    transform: rotateX(-40deg) rotateY(20deg); 
+    animation: flap-vertical-right 0.2s infinite alternate ease-in-out;
+}
+
+@keyframes flap-vertical-left {
+    0% { transform: rotateX(-50deg) rotateY(-20deg); }
+    100% { transform: rotateX(50deg) rotateY(-20deg); }
+}
+
+@keyframes flap-vertical-right {
+    0% { transform: rotateX(-50deg) rotateY(20deg); }
+    100% { transform: rotateX(50deg) rotateY(20deg); }
+}
+
+.bird::before { 
+    left: -8px; 
+    transform-origin: right; 
+}
+
+.bird::after { 
+    right: -8px; 
+    transform-origin: left; 
+}
+
+.fast-flap {
+    animation-duration: 0.1s !important; 
+}
+
+.bird-3d {
+    transition: opacity 1s, transform 0.5s ease-in-out;
+}
+
+.firefly {
+    position: absolute;
+    width: 6px; height: 6px;
+    background: transparent;
+    transform-style: preserve-3d;
+    transition: opacity 1s, transform 3s ease-in-out;
+}
+
+.firefly::before {
+    content: '';
+    position: absolute;
+    width: 100%; height: 100%;
+    background: #ffffaa;
+    border-radius: 50%;
+    box-shadow: 0 0 10px 2px gold;
+    animation: glow-pulse 1.5s infinite alternate ease-in-out;
+}
+
+.firefly::after {
+    content: '';
+    position: absolute;
+    width: 10px; height: 4px;
+    background: rgba(255, 255, 255, 0.3);
+    top: 1px; left: -2px;
+    border-radius: 50%;
+    animation: insect-flap 0.1s infinite linear;
+}
+
+.fly-out-right {
+    transform: translateX(100vw) translateY(-200px) scale(0.5) !important;
+    opacity: 0 !important;
+    transition: transform 3s ease-in, opacity 2.5s !important;
+}
+
+.fly-out-left {
+    transform: translateX(-100vw) translateY(-200px) scale(0.5) !important;
+    opacity: 0 !important;
+    transition: transform 3s ease-in, opacity 2.5s !important;
+}
+
+@keyframes glow-pulse {
+    0% { transform: scale(0.8); opacity: 0.5; filter: brightness(1); }
+    100% { transform: scale(1.2); opacity: 1; filter: brightness(1.5); }
+}
+
+@keyframes insect-flap {
+    0% { transform: rotateX(0deg); }
+    100% { transform: rotateX(180deg); }
+}
+
+.is-raining .bird-3d {
+    opacity: 1 !important; 
+}
+
+#fauna-container {
+    position: fixed;
+    top: 0; left: 0; 
+    width: 100vw; height: 100vh;
+    pointer-events: none;
+    z-index: 40; 
+}
+
+.firefly {
+    position: absolute;
+    width: 4px; height: 4px;
+    background: #ffffaa;
+    border-radius: 50%;
+    box-shadow: 0 0 10px 2px gold;
+    pointer-events: none;
+}
+
+@keyframes glow { 
+    0% { opacity: 0.4; transform: scale(1); } 
+    100% { opacity: 1; transform: scale(1.3); } 
+}
+
+#butterfly-container {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    pointer-events: none;
+    z-index: 46;
+    overflow: hidden;
+}
+
+.custom-butterfly {
+    position: absolute;
+    width: 2px; height: 10px;
+    background: #444;
+    border-radius: 5px;
+    transform-style: preserve-3d;
+    pointer-events: none;
+    z-index: 47;
+    will-change: left, top;
+    opacity: 1;
+    transition: opacity 1s;
+}
+
+.butterfly-cancel {
+    opacity: 0 !important;
+    transition: left 4s ease-in, top 4s ease-in, opacity 2s !important;
+}
+
+.fly-away {
+    left: -200px !important;
+    top: -200px !important;
+    opacity: 0;
+    transition: all 2s ease-in-out !important;
+}
+
+.custom-butterfly .wing {
+    position: absolute;
+    width: 15px; height: 22px;
+    top: -5px;
+    opacity: 0.8;
+    background: linear-gradient(45deg, #ff69b4, #fff);
+    border-radius: 50% 50% 20% 50%;
+}
+
+.custom-butterfly .left {
+    left: -15px;
+    transform-origin: right center;
+    animation: flap-left 0.2s infinite alternate ease-in-out;
+}
+
+.custom-butterfly .right {
+    left: 2px;
+    transform-origin: left center;
+    border-radius: 50% 50% 50% 20%;
+    animation: flap-right 0.2s infinite alternate ease-in-out;
+}
+
+.custom-butterfly .wing.slow-flap {
+    animation: flap 0.8s infinite ease-in-out !important; 
+}
+
+.custom-butterfly .left.slow-flap {
+    animation: flap-left 0.8s infinite alternate ease-in-out !important;
+}
+
+.custom-butterfly .right.slow-flap {
+    animation: flap-right 0.8s infinite alternate ease-in-out !important;
+}
+
+@keyframes flap {
+    0%, 100% { transform: rotateY(0deg); }
+    50% { transform: rotateY(75deg); }
+}
+
+@keyframes flap-left {
+    0% { transform: rotateY(0deg) rotateZ(5deg); }
+    100% { transform: rotateY(-75deg) rotateZ(-5deg); }
+}
+
+@keyframes flap-right {
+    0% { transform: rotateY(0deg) rotateZ(-5deg); }
+    100% { transform: rotateY(75deg) rotateZ(5deg); }
+}
+
+@keyframes butterfly-float {
+    0%, 100% { margin-top: 0; transform: rotateX(0); }
+    50% { margin-top: -12px; transform: rotateX(10deg); }
+}
+
+.flower {
+    position: absolute;
+    width: 3px;
+    height: 35px;
+    background: #3d6341;
+    border-radius: 50% 50% 0 0; 
+    transform-origin: bottom center;
+    animation: sway-stem 3s infinite alternate ease-in-out;
+    z-index: 22;
+    display: flex;
+    justify-content: center;
+     transition: background 1s ease-in-out, filter 1s ease-in-out;
+}
+
+.flower::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 8px;
+    height: 4px;
+    background: #4a7b4f;
+    border-radius: 10px 0 10px 0;
+    display: none;
+}
+
+.flower::after {
+    content: var(--flower-emoji, "🌸");
+    position: absolute;
+    top: -18px;
+    font-size: 20px;
+    filter: drop-shadow(0 0 2px rgba(0,0,0,0.2));
+    animation: sway-flower 1.5s infinite alternate ease-in-out;
+}
+
+.petal {
+    position: absolute;
+    top: -18px;
+    font-size: 20px;
+    filter: drop-shadow(0 0 2px rgba(0,0,0,0.2));
+    animation: sway-flower 1.5s infinite alternate ease-in-out;
+     transition: filter 1s ease-in-out; 
+}
+
+.malam .petal {
+    filter: drop-shadow(0 0 10px white);
+}
+
+.leaf-right::before {
+    content: '';
+    position: absolute;
+    display: block;
+    top: 50%;
+    left: 3px;
+    width: 8px;
+    height: 4px;
+    background: #4a7b4f;
+    border-radius: 10px 0 10px 0;
+    transform: rotate(-20deg);
+    animation: sway-leaf-right 1s infinite alternate ease-in-out;
+}
+
+.leaf-left::after {
+    content: '';
+    position: absolute;
+    display: block;
+    top: 60%;
+    right: 3px;
+    width: 8px;
+    height: 4px;
+    background: #4a7b4f;
+    border-radius: 0 10px 0 10px;
+    transform: rotate(20deg);
+    animation: sway-leaf-left 1s infinite alternate ease-in-out;
+}
+
+@keyframes sway-leaf-right {
+    0% { transform: rotate(-30deg); }
+    100% { transform: rotate(-10deg); }
+}
+
+@keyframes sway-leaf-left {
+    0% { transform: rotate(30deg); }
+    100% { transform: rotate(10deg); }
+}
+
+.malam .flower {
+    background: #1e3321 !important;
+    filter: none !important;
+    box-shadow: none !important;
+}
+
+.malam .petal {
+    filter: drop-shadow(0 0 10px white) !important;
+}
+
+.malam .flower::before, 
+.malam .flower::after {
+    filter: none !important;
+}
+
+.berry {
+    position: absolute;
+    width: 3.5px;
+    height: 3.5px;
+    border-radius: 50%;
+    z-index: 25;
+   
+}
+
+.bush {
+    position: absolute;
+    width: 45px;
+    height: 25px;
+    background: #2d4d31;
+    border-radius: 50% 50% 0 0;
+    z-index: 20;
+}
+
+.malam .berry {
+    box-shadow: 0 0 5px var(--berry-glow, white);
+  transition: box-shadow 1s ease-in-out, background 1s ease-in-out;
+}
+
+@keyframes sway-stem {
+    0% { transform: rotate(-3deg); }
+    100% { transform: rotate(3deg); }
+}
